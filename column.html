@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>column ── 余白帳 | 獣医学辞典</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600;900&family=Shippori+Mincho:wght@400;500;600;800&family=EB+Garamond:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #efe3c4;
+    --paper-deep: #e5d5ac;
+    --paper-shadow: #d8c599;
+    --ink: #2c2013;
+    --ink-soft: #4a3c28;
+    --red: #b22222;
+    --red-deep: #7c1717;
+    --red-ink: #8f1c1c;
+    --gold: #93732f;
+    --rule: #a58f61;
+    --rule-soft: rgba(147,115,47,0.35);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(178,34,34,0.04), transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(147,115,47,0.05), transparent 55%),
+      var(--paper);
+    color: var(--ink);
+    font-family: "Shippori Mincho", serif;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+
+  /* ---------- header / spine ---------- */
+  header.spine{
+    background: linear-gradient(180deg, var(--red) 0%, var(--red-deep) 100%);
+    color: #f2e6c9;
+    border-bottom: 6px double #6b1212;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+  }
+
+  .spine-inner{
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 22px 28px 18px;
+    display:flex;
+    align-items:baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+  }
+
+  .brand{
+    font-family: "Zen Old Mincho", serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: 0.14em;
+  }
+
+  .brand small{
+    display:block;
+    font-family: "EB Garamond", serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    font-size: 0.72rem;
+    color: #e8d3a8;
+    margin-top: 4px;
+  }
+
+  nav.top ul{
+    list-style:none;
+    display:flex;
+    gap: 22px;
+    margin:0; padding:0;
+    font-size: 0.92rem;
+    letter-spacing: 0.06em;
+  }
+  nav.top a{
+    padding-bottom: 3px;
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s ease, opacity .2s ease;
+  }
+  nav.top a:hover{ border-color: #e8d3a8; }
+  nav.top a.current{ border-color: #e8d3a8; opacity: 1; font-weight: 600; }
+
+  /* ---------- page frame ---------- */
+  main{
+    position: relative;
+    max-width: 880px;
+    margin: 40px auto 0;
+    padding: 0 28px 10px;
+  }
+
+  .leaf{
+    position: relative;
+    background: var(--paper-deep);
+    border: 1px solid var(--rule-soft);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.5) inset,
+      0 18px 34px -22px rgba(44,32,19,0.55);
+    padding: 46px clamp(20px, 5vw, 64px) 50px;
+  }
+
+  .corner{
+    position:absolute;
+    width: 34px; height: 34px;
+    border: 2px solid var(--red);
+    opacity: 0.65;
+  }
+  .corner.tl{ top:10px; left:10px; border-right:none; border-bottom:none; }
+  .corner.tr{ top:10px; right:10px; border-left:none; border-bottom:none; }
+  .corner.bl{ bottom:10px; left:10px; border-right:none; border-top:none; }
+  .corner.br{ bottom:10px; right:10px; border-left:none; border-top:none; }
+
+  /* ---------- page heading ---------- */
+  .entry-no{
+    font-family:"EB Garamond", serif;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    font-size: 0.85rem;
+    margin: 0 0 6px;
+  }
+
+  h1.headword{
+    font-family: "Zen Old Mincho", serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 5.2vw, 2.7rem);
+    color: var(--red-ink);
+    margin: 0;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+  }
+
+  .yomi{
+    font-size: 1rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+    margin: 6px 0 20px;
+  }
+
+  .rule{
+    border:none;
+    border-top: 1px solid var(--rule-soft);
+    margin: 26px 0;
+  }
+  .rule.thick{
+    border-top: 3px double var(--rule);
+  }
+
+  .lede{
+    max-width: 62ch;
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+    margin: 0 0 8px;
+  }
+
+  .section-label{
+    font-family: "Zen Old Mincho", serif;
+    color: var(--red-ink);
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: 0.14em;
+    display: flex;
+    align-items:center;
+    gap: 14px;
+    margin: 0 0 8px;
+  }
+  .section-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background: var(--rule-soft);
+  }
+
+  .section-note{
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    margin: 0 0 22px;
+  }
+
+  section.block{ margin-top: 46px; }
+
+  /* ---------- plate grid (manga / illustration) ---------- */
+  .plates{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 22px;
+  }
+
+  .plate{
+    margin:0;
+  }
+
+  .plate-frame{
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background:
+      repeating-linear-gradient(135deg, rgba(147,115,47,0.07) 0 8px, transparent 8px 16px),
+      var(--paper);
+    border: 1px solid var(--rule);
+    outline: 1px solid var(--rule-soft);
+    outline-offset: 4px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color: var(--gold);
+    font-family:"EB Garamond", serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    overflow: hidden;
+  }
+
+  .plate-frame img{
+    width:100%; height:100%;
+    object-fit: cover;
+    display:block;
+  }
+
+  .plate figcaption{
+    margin-top: 14px;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .plate figcaption .fig{
+    display:block;
+    font-family:"EB Garamond", serif;
+    font-style: italic;
+    color: var(--red-ink);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* ---------- 4koma strip ---------- */
+  .koma-wrap{
+    display:flex;
+    gap: 34px;
+    flex-wrap: wrap;
+    align-items:flex-start;
+  }
+
+  .koma{
+    width: 150px;
+    margin:0;
+  }
+
+  .koma-strip{
+    display:flex;
+    flex-direction: column;
+    gap: 6px;
+    border: 2px solid var(--ink);
+    padding: 6px;
+    background: var(--paper);
+  }
+
+  .koma-cell{
+    aspect-ratio: 1 / 0.82;
+    border: 1px solid var(--ink-soft);
+    background:
+      repeating-linear-gradient(135deg, rgba(147,115,47,0.08) 0 7px, transparent 7px 14px),
+      var(--paper);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:"EB Garamond", serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.85rem;
+  }
+
+  .koma figcaption{
+    margin-top: 12px;
+    font-size: 0.84rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* ---------- essay list ---------- */
+  .essay-list{
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  article.essay{
+    padding: 30px 4px 32px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  .essay-meta{
+    font-family:"EB Garamond", serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    margin: 0 0 4px;
+  }
+
+  .essay h2{
+    font-family: "Zen Old Mincho", serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    letter-spacing: 0.05em;
+    color: var(--red-ink);
+    margin: 0 0 14px;
+    line-height: 1.5;
+  }
+
+  .essay p{
+    margin: 0 0 14px;
+    max-width: 62ch;
+    font-size: 0.98rem;
+  }
+  .essay p:last-child{ margin-bottom: 0; }
+
+  .essay p.first::first-letter{
+    font-family: "Zen Old Mincho", serif;
+    font-weight: 900;
+    color: var(--red);
+    font-size: 2.1rem;
+    float: left;
+    line-height: 1;
+    padding: 4px 8px 0 0;
+  }
+
+  @media (max-width: 560px){
+    nav.top ul{ gap: 14px; font-size: 0.84rem; }
+    .leaf{ padding: 34px 18px 40px; }
+    .plates{ grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .koma-wrap{ gap: 22px; }
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top: 60px;
+    border-top: 6px double var(--rule);
+    background: var(--paper-shadow);
+  }
+
+  .footer-inner{
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 36px 28px 40px;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  .footer-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 6px 18px;
+    margin-bottom: 18px;
+  }
+  .footer-links a{
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .footer-links a:hover{ color: var(--red-ink); border-color: var(--red-ink); }
+
+  .footer-note{
+    line-height: 1.8;
+    max-width: 62ch;
+  }
+
+  .footer-note + .footer-note{ margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<header class="spine">
+  <div class="spine-inner">
+    <div class="brand">獣医学辞典
+      <small>Dictionarium Veterinariae &mdash; a study log</small>
+    </div>
+    <nav class="top">
+      <ul>
+        <li><a href="index.html">index</a></li>
+        <li><a href="blog.html">blog</a></li>
+        <li><a href="column.html" class="current">column</a></li>
+        <li><a href="about.html">about</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="leaf">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+
+    <p class="entry-no">No. 003</p>
+    <h1 class="headword">余白帳</h1>
+    <p class="yomi">よ・はく・ちょう</p>
+
+    <hr class="rule">
+
+    <p class="lede">教科書の余白に描いた落書きのような場所。獣医学にまつわる漫画やイラスト、四コマ、それから少しだけ長めの、軽い小論文を置いています。</p>
+
+    <hr class="rule thick">
+
+    <!-- 図版：漫画・イラスト -->
+    <section class="block">
+      <p class="section-label">図版</p>
+      <p class="section-note">漫画・イラスト。画像を入れるときは、下の &lt;div class="plate-frame"&gt; の中身を &lt;img src="画像のパス" alt="説明"&gt; に差し替えてください。</p>
+
+      <div class="plates">
+        <figure class="plate">
+          <div class="plate-frame">Plate I</div>
+          <figcaption><span class="fig">fig. 1</span>犬の前肢の骨格（落書き）</figcaption>
+        </figure>
+        <figure class="plate">
+          <div class="plate-frame">Plate II</div>
+          <figcaption><span class="fig">fig. 2</span>反芻動物の四つの胃</figcaption>
+        </figure>
+        <figure class="plate">
+          <div class="plate-frame">Plate III</div>
+          <figcaption><span class="fig">fig. 3</span>実習帰りの猫</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 四コマ -->
+    <section class="block">
+      <p class="section-label">四コマ</p>
+      <p class="section-note">勉強の合間に描いた、ちいさな四コマ。</p>
+
+      <div class="koma-wrap">
+        <figure class="koma">
+          <div class="koma-strip">
+            <div class="koma-cell">1</div>
+            <div class="koma-cell">2</div>
+            <div class="koma-cell">3</div>
+            <div class="koma-cell">4</div>
+          </div>
+          <figcaption>第1話「歯式がおぼえられない」</figcaption>
+        </figure>
+        <figure class="koma">
+          <div class="koma-strip">
+            <div class="koma-cell">1</div>
+            <div class="koma-cell">2</div>
+            <div class="koma-cell">3</div>
+            <div class="koma-cell">4</div>
+          </div>
+          <figcaption>第2話「ラテン語は呪文」</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 小論文 -->
+    <section class="block">
+      <p class="section-label">小論</p>
+      <p class="section-note">学びながら考えたことを、短くまとめた軽い文章。</p>
+
+      <div class="essay-list">
+
+        <article class="essay">
+          <p class="essay-meta">2026.9.12</p>
+          <h2>動物の痛みは、どうやって知るのか</h2>
+          <p class="first">動物は「痛い」と言葉では教えてくれない。だから獣医学では、表情や姿勢、食欲、動きの変化といった小さな手がかりを集めて、痛みを推し量る。診察とは、言葉のない相手の話を聞く作業なのだと思う。</p>
+          <p>勉強を始めてから、街で見かける犬や猫の歩き方が気になるようになった。わずかに足をかばっていないか、耳の向きはどうか。そんな観察の習慣が、少しずつ身についてきた気がする。</p>
+        </article>
+
+        <article class="essay">
+          <p class="essay-meta">2026.9.01</p>
+          <h2>ラテン語という共通の言葉</h2>
+          <p class="first">解剖学の用語は、ほとんどがラテン語で書かれている。最初は暗号のように見えたけれど、国や言語が違っても同じ名前で骨や筋肉を呼べるというのは、考えてみればとても便利な仕組みだ。</p>
+          <p>辞書のように、一つひとつの語を引きながら進めていきたい。このサイトを辞典の形にしたのも、そんな気持ちからだった。</p>
+        </article>
+
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="index.html">index</a>
+      <a href="blog.html">blog</a>
+      <a href="column.html">column</a>
+      <a href="about.html">about</a>
+      <a href="https://formspree.io/f/maqvpvoz" target="_blank" rel="noopener">お問い合わせ</a>
+    </div>
+    <p class="footer-note">本サイトの文章・イラスト・漫画は、AIの学習データとしての使用を禁じます。No content on this site may be used for AI training purposes.</p>
+    <p class="footer-note">&copy; <span id="year"></span> Azalea Creative Room</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

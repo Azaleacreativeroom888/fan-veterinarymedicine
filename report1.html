@@ -207,9 +207,38 @@
     letter-spacing: 0.08em;
   }
 
+  .term-meta{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin: 8px 0 14px;
+  }
+
+  .term-en{
+    display:inline-block;
+    font-size: 0.95rem;
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    padding: 0 12px;
+    background: var(--paper);
+  }
+  .term-en .src-label{
+    font-family:"EB Garamond", serif;
+    font-style: italic;
+    color: var(--gold);
+    margin-right: 8px;
+    letter-spacing: 0.1em;
+    font-size: 0.82rem;
+  }
+  .term-en .en-word{
+    font-family:"EB Garamond", serif;
+    font-style: italic;
+    font-size: 1.05rem;
+  }
+
   .term-source{
     display:inline-block;
-    margin: 6px 0 12px;
+    margin: 0;
     font-size: 0.82rem;
     color: var(--ink-soft);
     border: 1px solid var(--rule);
@@ -315,7 +344,7 @@
 
     <hr class="rule">
 
-    <p class="lede">ドラマや映画、漫画などで耳にした獣医学の言葉を、見かけた作品とあわせて書き留めておく覚え書き。「用語」「出典」「解説」の順に並べています。</p>
+    <p class="lede">ドラマや映画、漫画などで耳にした獣医学の言葉を、見かけた作品とあわせて書き留めておく覚え書き。「用語」「英語」「出典」「解説」の順に並べています。</p>
 
     <hr class="rule thick">
 
@@ -326,9 +355,11 @@
       <article class="term">
         <div class="term-head">
           <h2 class="term-word">トリアージ</h2>
-          <span class="term-yomi">triage</span>
         </div>
-        <span class="term-source"><span class="src-label">出典</span>ドラマ「○○」第○話</span>
+        <div class="term-meta">
+          <span class="term-en"><span class="src-label">英語</span><span class="en-word">triage</span></span>
+          <span class="term-source"><span class="src-label">出典</span>ドラマ「○○」第○話</span>
+        </div>
         <p class="term-body">患者の重症度や緊急度に応じて、治療の優先順位を決めること。獣医療でも、複数の動物が同時に運ばれてきたときに、命に関わるものから順に診るために行われる。</p>
       </article>
 
@@ -337,7 +368,10 @@
           <h2 class="term-word">輸液</h2>
           <span class="term-yomi">ゆえき</span>
         </div>
-        <span class="term-source"><span class="src-label">出典</span>映画「○○」</span>
+        <div class="term-meta">
+          <span class="term-en"><span class="src-label">英語</span><span class="en-word">fluid therapy</span></span>
+          <span class="term-source"><span class="src-label">出典</span>映画「○○」</span>
+        </div>
         <p class="term-body">点滴などによって、水分や電解質、栄養を体内に補う治療。脱水や腎臓の病気、手術中の管理などで広く使われる。</p>
       </article>
 
@@ -346,7 +380,10 @@
           <h2 class="term-word">混合ワクチン</h2>
           <span class="term-yomi">こんごう・わくちん</span>
         </div>
-        <span class="term-source"><span class="src-label">出典</span>漫画「○○」第○巻</span>
+        <div class="term-meta">
+          <span class="term-en"><span class="src-label">英語</span><span class="en-word">combination vaccine</span></span>
+          <span class="term-source"><span class="src-label">出典</span>漫画「○○」第○巻</span>
+        </div>
         <p class="term-body">複数の感染症を一度に予防できるようにまとめたワクチン。犬や猫では、子どものころに数回、その後は定期的に接種することが多い。</p>
       </article>
 

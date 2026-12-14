@@ -332,6 +332,65 @@
     padding: 4px 8px 0 0;
   }
 
+  /* ---------- link box (report) ---------- */
+  .link-box{
+    display:block;
+    position: relative;
+    margin-top: 30px;
+    padding: 22px 26px 22px 30px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    outline: 1px solid var(--rule-soft);
+    outline-offset: 4px;
+    transition: border-color .25s ease, background .25s ease;
+  }
+  .link-box::before{
+    content:"";
+    position:absolute;
+    left:0; top:0; bottom:0;
+    width: 6px;
+    background: var(--red);
+  }
+  .link-box:hover{
+    border-color: var(--red);
+    background: #f4ead0;
+  }
+  .link-box-label{
+    display:block;
+    font-family:"EB Garamond", serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 2px;
+  }
+  .link-box-title{
+    display:flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    font-family: "Zen Old Mincho", serif;
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: 0.06em;
+    color: var(--red-ink);
+  }
+  .link-box-arrow{
+    color: var(--rule);
+    font-size: 0.9rem;
+    transition: transform .25s ease, color .25s ease;
+  }
+  .link-box:hover .link-box-arrow{
+    transform: translateX(4px);
+    color: var(--red);
+  }
+  .link-box-desc{
+    display:block;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+
   @media (max-width: 560px){
     nav.top ul{ gap: 14px; font-size: 0.84rem; }
     .leaf{ padding: 34px 18px 40px; }
@@ -405,6 +464,12 @@
     <hr class="rule">
 
     <p class="lede">教科書の余白に描いた落書きのような場所。獣医学にまつわる漫画やイラスト、四コマ、それから少しだけ長めの、軽い小論文を置いています。</p>
+
+    <a class="link-box" href="report1.html">
+      <span class="link-box-label">Appendix &mdash; report 1</span>
+      <span class="link-box-title">獣医学用語メモ <span class="link-box-arrow">&raquo;</span></span>
+      <span class="link-box-desc">勉強中に出会った用語を、ひとつずつ書き留めた覚え書き。</span>
+    </a>
 
     <hr class="rule thick">
 
